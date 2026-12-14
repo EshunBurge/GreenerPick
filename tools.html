@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tools | GreenerPick</title>
+  <meta name="claude:search" content="Four calculators: electric car vs gas running costs, home charging cost, rooftop solar payback and heat pump savings. All numbers are editable and nothing leaves your browser.">
+  <meta name="theme-color" content="#FCFFF3">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/humo.css">
+  <link rel="stylesheet" href="css/calm.css">
+</head><body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="GreenerPick home"><img src="assets/gp-logo-green.svg" alt=""><span class="brand-word">GreenerPick</span></a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"></svg></button>
+    <a class="head-cta" href="quiz.html">Find my match</a>
+    <nav class="nav" id="nav"><a href="index.html">Home</a><a href="explore.html">Explore</a><a href="quiz.html">Match</a><a href="tools.html" aria-current="page">Tools</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  </header>
+
+  <main class="page">
+    <div class="wrap">
+      <p class="rn"><b>&#10022;</b> Tools</p>
+      <h1>Run the numbers</h1>
+      <p class="lede">Four calculators with editable assumptions. Nothing is sent anywhere. Defaults are round numbers, not quotes, so change them to your own bills.</p>
+      <div class="tools">
+        <section class="tool" data-t="ev"><h2>Electric car vs gas car</h2>
+          <label>Miles per year <input type="number" id="ev-mi" value="12000"></label>
+          <label>Gas price, $/gal <input type="number" step="0.05" id="ev-gas" value="3.40"></label>
+          <label>Gas car, mpg <input type="number" id="ev-mpg" value="28"></label>
+          <label>Electricity, $/kWh <input type="number" step="0.01" id="ev-kwh" value="0.17"></label>
+          <label>EV efficiency, mi/kWh <input type="number" step="0.1" id="ev-eff" value="3.3"></label>
+          <div class="out" id="ev-out"></div></section>
+        <section class="tool" data-t="chg"><h2>Home charging cost</h2>
+          <label>Battery size, kWh <input type="number" id="ch-b" value="75"></label>
+          <label>Charge from, % <input type="number" id="ch-a" value="20"></label>
+          <label>Charge to, % <input type="number" id="ch-z" value="80"></label>
+          <label>Charger power, kW <input type="number" step="0.1" id="ch-kw" value="9.6"></label>
+          <label>Electricity, $/kWh <input type="number" step="0.01" id="ch-p" value="0.17"></label>
+          <div class="out" id="ch-out"></div></section>
+        <section class="tool" data-t="sol"><h2>Rooftop solar payback</h2>
+          <label>System size, kW <input type="number" step="0.5" id="so-kw" value="7"></label>
+          <label>Installed cost, $/W <input type="number" step="0.1" id="so-w" value="3.0"></label>
+          <label>Sun hours per day <input type="number" step="0.1" id="so-h" value="4.5"></label>
+          <label>Electricity, $/kWh <input type="number" step="0.01" id="so-p" value="0.17"></label>
+          <label>Local rebate, $ <input type="number" id="so-r" value="0"></label>
+          <div class="out" id="so-out"></div></section>
+        <section class="tool" data-t="hp"><h2>Heat pump vs gas furnace</h2>
+          <label>Winter heating need, MMBtu <input type="number" id="hp-n" value="60"></label>
+          <label>Gas price, $/therm <input type="number" step="0.05" id="hp-g" value="1.60"></label>
+          <label>Furnace efficiency, % <input type="number" id="hp-f" value="90"></label>
+          <label>Heat pump average COP <input type="number" step="0.1" id="hp-c" value="2.8"></label>
+          <label>Electricity, $/kWh <input type="number" step="0.01" id="hp-p" value="0.17"></label>
+          <div class="out" id="hp-out"></div></section>
+      </div>
+      <p class="ex-foot">Rough physics, not a quote. Real results depend on climate, rates and equipment. Federal tax credits for solar and heat pumps ended after 2025, so this page leaves them out; add any state or utility rebate yourself.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <img src="assets/gp-logo-green.svg" alt=""><br>
+    GreenerPick. Every green technology, compared.<br>&copy; 2026 GreenerPick.
+  </footer>
+  <script src="js/nav.js"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>

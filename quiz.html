@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find my match | GreenerPick</title>
+  <meta name="claude:search" content="Matcher that starts by asking exactly what you are shopping for, then asks a few tailored questions and ranks every option in our databases: electric cars, e-bikes, scooters, motorcycles, solar, batteries, heat pumps, water heaters, chargers, appliances and more.">
+  <meta name="theme-color" content="#FCFFF3">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/humo.css">
+  <link rel="stylesheet" href="css/calm.css">
+</head><body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="GreenerPick home"><img src="assets/gp-logo-green.svg" alt=""><span class="brand-word">GreenerPick</span></a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"></svg></button>
+    <a class="head-cta" href="quiz.html">Find my match</a>
+    <nav class="nav" id="nav"><a href="index.html">Home</a><a href="explore.html">Explore</a><a href="quiz.html" aria-current="page">Match</a><a href="tools.html">Tools</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  </header>
+
+  <main class="page">
+    <div class="wrap quiz-shell">
+      <section id="choose">
+        <p class="rn"><b>&#10022;</b> Find my match</p>
+        <h1>What are you looking for?</h1>
+        <p class="lede">Pick the exact thing and we ask only what matters for it, then rank every option in the database. Not sure where to start? Choose the whole-home plan at the bottom.</p>
+        <input id="psearch" class="psearch" type="search" placeholder="Type to filter, like “heat pump” or “bike”" aria-label="Filter products">
+        <h2 class="pg">Vehicles</h2>
+        <div class="pgrid">
+          <button class="pbtn" type="button" data-mode="car" data-pre='{}' data-label="A car"><b>A car (electric or hybrid)</b><small>12 questions</small></button>
+          <button class="pbtn" type="button" data-mode="ride" data-pre='{"kind":"bike"}' data-label="An e-bike"><b>An e-bike</b><small>4 questions</small></button>
+          <button class="pbtn" type="button" data-mode="ride" data-pre='{"kind":"scooter"}' data-label="An e-scooter"><b>An e-scooter</b><small>4 questions</small></button>
+          <button class="pbtn" type="button" data-mode="moto" data-pre='{}' data-label="An electric motorcycle"><b>An electric motorcycle</b><small>3 questions</small></button>
+          <button class="pbtn" type="button" data-mode="charger" data-pre='{}' data-label="A home EV charger"><b>A home EV charger</b><small>4 questions</small></button>
+        </div>
+        <h2 class="pg">Power your home</h2>
+        <div class="pgrid">
+          <button class="pbtn" type="button" data-mode="solar" data-pre='{}' data-label="Solar panels"><b>Solar panels</b><small>3 questions</small></button>
+          <button class="pbtn" type="button" data-mode="battery" data-pre='{}' data-label="A home battery"><b>A home battery</b><small>3 questions</small></button>
+          <button class="pbtn" type="button" data-mode="heatpump" data-pre='{}' data-label="A heat pump (heating and cooling)"><b>A heat pump (heating and cooling)</b><small>4 questions</small></button>
+          <button class="pbtn" type="button" data-mode="hpwh" data-pre='{}' data-label="A heat pump water heater"><b>A heat pump water heater</b><small>3 questions</small></button>
+          <button class="pbtn" type="button" data-mode="power" data-pre='{}' data-label="A portable power station"><b>A portable power station</b><small>3 questions</small></button>
+        </div>
+        <h2 class="pg">Appliances and yard</h2>
+        <div class="pgrid">
+          <button class="pbtn" type="button" data-mode="induction" data-pre='{}' data-label="An induction range or cooktop"><b>An induction range or cooktop</b><small>2 questions</small></button>
+          <button class="pbtn" type="button" data-mode="dryer" data-pre='{}' data-label="A heat pump dryer"><b>A heat pump dryer</b><small>2 questions</small></button>
+          <button class="pbtn" type="button" data-mode="thermo" data-pre='{}' data-label="A smart thermostat"><b>A smart thermostat</b><small>2 questions</small></button>
+          <button class="pbtn" type="button" data-mode="lawn" data-pre='{}' data-label="A battery lawn mower"><b>A battery lawn mower</b><small>4 questions</small></button>
+        </div>
+        <h2 class="pg">Not sure</h2>
+        <div class="pgrid">
+          <button class="pbtn" type="button" data-mode="home" data-pre='{}' data-label="A plan for my whole home"><b>A plan for my whole home</b><small>8 questions</small></button>
+        </div>
+        <p class="pnone hidden" id="pnone">Nothing matches that. Try a shorter word, or browse the databases in the <a href="explore.html">explorer</a>.</p>
+      </section>
+
+      <section id="question-box" class="hidden">
+        <div class="quiz-top"><span id="qcount"></span><span>About two minutes</span></div>
+        <div class="qbar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i id="qfill"></i></div>
+        <h2 class="q-title" id="qtitle" tabindex="-1"></h2>
+        <div class="answers" id="answers"></div>
+        <div class="quiz-actions"><button class="btn ghost" id="back" type="button">Back</button><button class="btn" id="next" type="button" disabled>Next</button></div>
+      </section>
+
+      <section id="result" class="hidden">
+        <div id="result-body"></div>
+        <p style="margin-top:34px"><button class="btn ghost" id="again" type="button">Start over</button></p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <img src="assets/gp-logo-green.svg" alt=""><br>
+    GreenerPick. Every green technology, compared.<br>&copy; 2026 GreenerPick.
+  </footer>
+  <script src="data/cars.js"></script>
+  <script src="data/green.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/match.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>

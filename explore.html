@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore | GreenerPick</title>
+  <meta name="claude:search" content="Explorer for nine green technology databases: electric cars, e-bikes and scooters, solar panels, home batteries, heat pumps, heat pump water heaters, EV chargers, home appliances and satellites. Category pills, search, filters, sortable table or cards, detail drawer with leaf meters, and compare up to three.">
+  <meta name="theme-color" content="#FCFFF3">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/humo.css">
+  <link rel="stylesheet" href="css/calm.css">
+</head><body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="GreenerPick home"><img src="assets/gp-logo-green.svg" alt=""><span class="brand-word">GreenerPick</span></a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"></svg></button>
+    <a class="head-cta" href="quiz.html">Find my match</a>
+    <nav class="nav" id="nav"><a href="index.html">Home</a><a href="explore.html" aria-current="page">Explore</a><a href="quiz.html">Match</a><a href="tools.html">Tools</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  </header>
+
+  <main class="ex">
+    <section class="ex-hero"><div class="wrap ex-head" id="exhead"></div></section>
+    <div class="wrap ex-shell">
+      <nav class="ex-rail" id="rail" role="tablist" aria-label="Categories"></nav>
+      <section aria-live="polite">
+        <div class="ex-tools" id="extools"></div>
+        <p class="ex-count" id="excount"></p>
+        <div id="exout"></div>
+        <p class="ex-foot" id="exfoot"></p>
+      </section>
+    </div>
+  </main>
+
+  <div class="scrimx" id="scrimx"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Details"><div class="drawer-top"><span>Details</span><button class="x" id="dclose" type="button" aria-label="Close">&times;</button></div><div class="drawer-body" id="dbody"></div></aside>
+  <div class="tray" id="tray"><span class="names" id="names"></span><button class="btn" id="cmpgo" type="button" disabled>Pick 1 more</button><button class="lnk" id="cmpclear" type="button">Clear</button></div>
+  <div class="modal" id="modal" role="dialog" aria-label="Compare"><div class="drawer-top"><span>Side by side</span><button class="x" id="mclose" type="button" aria-label="Close">&times;</button></div><div class="modal-body" id="mbody"></div></div>
+  <footer class="site-footer">
+    <img src="assets/gp-logo-green.svg" alt=""><br>
+    GreenerPick. Every green technology, compared.<br>&copy; 2026 GreenerPick.
+  </footer>
+  <script src="data/cars.js"></script>
+  <script src="data/green.js"></script>
+  <script src="js/cats.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/explore.js"></script>
+</body>
+</html>

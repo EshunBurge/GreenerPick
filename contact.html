@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | GreenerPick</title>
+  <meta name="claude:search" content="Contact page with a message form for GreenerPick, a green technology comparison site. Orange and cream playful design.">
+  <meta name="theme-color" content="#FCFFF3">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/humo.css">
+  <link rel="stylesheet" href="css/calm.css">
+</head><body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="GreenerPick home"><img src="assets/gp-logo-green.svg" alt=""><span class="brand-word">GreenerPick</span></a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"></svg></button>
+    <a class="head-cta" href="quiz.html">Find my match</a>
+    <nav class="nav" id="nav"><a href="index.html">Home</a><a href="explore.html">Explore</a><a href="quiz.html">Match</a><a href="tools.html">Tools</a><a href="about.html">About</a><a href="contact.html" aria-current="page">Contact</a></nav>
+  </header>
+
+  <main class="page">
+    <div class="wrap" style="padding:0 0 90px">
+      <p class="rn"><b>&#10022;</b> Contact</p>
+      <h1>Say hello.</h1>
+      <p class="lede" style="margin-bottom:34px">Questions, feedback, or a product we should add? Send us a note.</p>
+      <div class="contact-grid">
+        <div class="card">
+          <h2 style="font-size:2rem">Send us a message</h2>
+          <form id="contactForm">
+            <div class="form-group"><label for="name">Name</label><input id="name" name="name" required autocomplete="name"></div>
+            <div class="form-group"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+            <div class="form-group"><label for="subject">Topic</label>
+              <select id="subject"><option>General question</option><option>Feedback on my match</option><option>Add or correct a product</option></select></div>
+            <div class="form-group"><label for="message">Message</label><textarea id="message" name="message" required></textarea></div>
+            <button class="btn" type="submit">Send message</button>
+            <p class="note" style="margin-top:12px">This opens your email app with the message filled in.</p>
+          </form>
+        </div>
+        <div class="card orange">
+          <img src="assets/gp-logo-cream.svg" alt="" style="height:110px">
+          <h2 style="font-size:2.4rem;margin-top:14px">Greener choices, better days.</h2>
+          <p style="font-weight:600">We believe in helping the planet and in making every pick easy.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <img src="assets/gp-logo-green.svg" alt=""><br>
+    GreenerPick. Every green technology, compared.<br>&copy; 2026 GreenerPick.
+  </footer>
+  <script src="js/nav.js"></script>
+  <script>
+    // TODO: set this to your real address before launch.
+    var CONTACT_EMAIL = "hello@example.com";
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = e.target;
+      var subject = 'GreenerPick: ' + f.subject.value;
+      var body = f.message.value + '\n\n— ' + f.name.value + ' (' + f.email.value + ')';
+      window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    });
+  </script>
+</body>
+</html>

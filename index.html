@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GreenerPick | Every green technology, compared</title>
+  <meta name="claude:search" content="GreenerPick home page: a scroll-controlled video story with big headlines, then at-a-glance numbers, how it works, a live matcher demo, a database marquee, a category list, an animated satellite orbit, record cards, FAQ, and a closing call to action.">
+  <meta name="description" content="Compare electric cars, solar panels, batteries, heat pumps, chargers, home upgrades and Earth-observing satellites, then get a personal match or plan.">
+  <meta name="theme-color" content="#FCFFF3">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/humo.css">
+  <link rel="stylesheet" href="css/calm.css">
+</head><body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="GreenerPick home"><img src="assets/gp-logo-green.svg" alt=""><span class="brand-word">GreenerPick</span></a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"></svg></button>
+    <a class="head-cta" href="quiz.html">Find my match</a>
+    <nav class="nav" id="nav"><a href="index.html" aria-current="page">Home</a><a href="explore.html">Explore</a><a href="quiz.html">Match</a><a href="tools.html">Tools</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  </header>
+  <div class="loader" id="loader" role="status" aria-label="Loading">
+    <div class="loader-in">
+      <img src="assets/gp-logo-green.svg" alt="">
+      <div class="count" id="lnum">000</div>
+      <div class="bar"><i></i></div>
+      <p class="tag">Every green technology, compared</p>
+    </div>
+  </div>
+  <script>try{if(sessionStorage.getItem('gp-seen'))document.getElementById('loader').style.display='none';}catch(e){}</script>
+  <main>
+  <section class="story" id="story" aria-label="How GreenerPick works">
+    <div class="stage" id="stage" data-theme="cream">
+      <div class="vcard" id="vcard"><video id="scrub" src="assets/story.mp4" muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video></div>
+      <div class="chapters">
+        <article class="chapter interactive" data-theme="cream" data-start="0" data-end="1.9" aria-label="Hello">
+          <div class="col">
+            <div class="hd"><p class="eyebrow">GreenerPick</p><h2 data-words>Every _green_ technology, compared.</h2></div>
+            <div class="lt"><p class="sub">Electric cars, solar, batteries, heat pumps and satellites, side by side in one place.</p><div class="cta-row"><a class="btn" href="quiz.html">Find my match</a></div></div>
+          </div>
+        </article>
+        <article class="chapter" data-theme="cream" data-start="1.9" data-end="3.3" aria-label="Start with your life">
+          <div class="col">
+            <div class="hd"><p class="eyebrow">01 · Your life</p><h2 data-words>Your needs change the _answer._</h2></div>
+            <div class="lt"><p class="sub">A few quick questions, and every answer reshapes what fits.</p><div class="chips" data-chips><span class="chip">Budget</span><span class="chip">Space</span><span class="chip">Roof</span><span class="chip">Climate</span><span class="chip">Commute</span></div></div>
+          </div>
+        </article>
+        <article class="chapter" data-theme="cream" data-start="3.3" data-end="5.6" aria-label="Every option on one page">
+          <div class="col">
+            <div class="hd"><p class="eyebrow">02 · The databases</p><h2 data-words>Every option, on _one_ page.</h2></div>
+            <div class="lt"><p class="sub">Real prices, efficiencies and ranges from manufacturer and agency pages.</p><div class="counter" data-counter data-count="0"><span class="num">0</span><span class="num-label">technologies compared</span></div></div>
+          </div>
+        </article>
+        <article class="chapter" data-theme="cream" data-start="5.6" data-end="7.4" aria-label="No compromise">
+          <div class="col">
+            <div class="hd"><p class="eyebrow">03 · The impact</p><h2 data-words>Greener shouldn’t mean a _compromise._</h2></div>
+            <div class="lt"><p class="sub">Compare what matters to you: cost, range, efficiency, warranty and more.</p></div>
+          </div>
+        </article>
+        <article class="chapter interactive" data-theme="cream" data-start="7.4" data-end="10" aria-label="Your match is waiting">
+          <div class="col">
+            <div class="hd"><p class="eyebrow">04 · Your match</p><h2 data-words>Drive it. Charge it. _Power_ the home.</h2></div>
+            <div class="lt"><div class="cta-row"><a class="btn" href="quiz.html">Find my match</a></div></div>
+          </div>
+        </article>
+      </div>
+      <nav class="rail" aria-label="Story chapters"></nav>
+      <div class="step-count" aria-hidden="true"><i>0</i>1 / 05</div>
+      <div class="hint" id="hint" aria-hidden="true">Scroll to explore</div>
+      <div class="segs" id="segs" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="s numbers grain spot" id="numbers">
+    <div class="wrap">
+      <p class="eyebrow" style="color:#A9D4B8">At a glance</p>
+      <h2 class="big reveal">One place to compare everything green.</h2>
+      <p class="lede">From the car in your driveway to the satellites watching the planet.</p>
+      <div class="nums">
+        <div><b data-cu="data-total">0</b><span>technologies compared</span></div>
+        <div><b data-cu="data-ncats">0</b><span>databases you can sort and filter</span></div>
+        <div><b data-cu="static" data-to="36">0</b><span>car rows re-checked in Dec 2026</span></div>
+        <div><b data-cu="static" data-to="2" data-suf=" min">0</b><span>to a personal match or home plan</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scenes" id="scenes">
+    <div class="wrap">
+      <p class="eyebrow rv">Everything you might plug in</p>
+      <h2 class="big rv">From the driveway<br>to the <em>living room.</em></h2>
+    </div>
+    <div class="kin" aria-hidden="true"><div class="kin-t" data-kin><span>Cars</span><span>Solar</span><span>Batteries</span><span>Heat pumps</span><span>Chargers</span><span>Satellites</span><span>Cars</span><span>Solar</span><span>Batteries</span><span>Heat pumps</span></div></div>
+    <div class="wrap scene-grid">
+      <a class="scene tall rv" href="explore.html#cars"><div class="im"><img src="assets/img/web-rivian-full.jpg" onerror="this.onerror=null;this.src='assets/img/truck.jpg'" alt="A Rivian R1T electric pickup truck" loading="lazy" data-sp="0.06"></div><div class="cap"><small>Cars and trucks</small><h3>Find the right drive.</h3><span class="go">Browse 113 models &rarr;</span></div></a>
+      <a class="scene rv" href="explore.html#solar"><div class="im"><img src="assets/img/web-solar-full.jpg" onerror="this.onerror=null;this.src='assets/img/trailer.jpg'" alt="Solar panels on the roof of a house" loading="lazy" data-sp="0.05"></div><div class="cap"><small>Solar and storage</small><h3>Make your own power.</h3><span class="go">Compare panels and batteries &rarr;</span></div></a>
+      <a class="scene rv" href="explore.html#heatpump"><div class="im"><img src="assets/img/web-heatpump-full.jpg" onerror="this.onerror=null;this.src='assets/img/home.jpg'" alt="A heat pump outdoor unit beside an electric car" loading="lazy" data-sp="0.05"></div><div class="cap"><small>Heat pumps and appliances</small><h3>Electrify the house.</h3><span class="go">Compare home tech &rarr;</span></div></a>
+    </div>
+    <div class="full-img"><img src="assets/img/web-band-full.jpg" onerror="this.onerror=null;this.src='assets/img/home.jpg'" alt="A house with solar panels on the roof" loading="lazy" data-zoom><div class="shade"></div><div class="over wrap"><h2 class="rv">A home that runs on <em>clean</em> power.</h2><a class="btn light" href="quiz.html">Build my home plan</a></div></div>
+  </section>
+
+  <section class="s" id="how">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2 class="big reveal">Three steps from “where do I start?” to a plan.</h2>
+      <div class="steps3">
+        <div class="st"><span class="num" data-p="-0.05">01</span><h3>Tell us about your life</h3><p>Budget, space, roof, how you charge and what you care about. Twelve quick questions for a car, five for your home.</p></div>
+        <div class="st"><span class="num" data-p="-0.09">02</span><h3>We compare everything</h3><p>Every option is scored against your answers using real prices, ranges and efficiencies, with hard limits applied first.</p></div>
+        <div class="st"><span class="num" data-p="-0.13">03</span><h3>You get a plan</h3><p>A best match, genuinely different alternatives, the trade-offs, and sliders to fine-tune the result live.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s try" id="try">
+    <div class="wrap try-in">
+      <div class="try-copy">
+        <p class="eyebrow">Try it now</p>
+        <h2 class="big reveal">Move a slider. Watch the ranking change.</h2>
+        <p class="lede">This is the real matching engine running on all <span data-ncars>111</span> electric cars in the database. No sign-up, nothing leaves your browser.</p>
+        <a class="tlink" href="quiz.html">Take the full 12-question match <span>&rarr;</span></a>
+      </div>
+      <div class="win" aria-label="Live matcher demo">
+        <div class="win-bar"><i></i><i></i><i></i><span>greenerpick / live match</span></div>
+        <div class="win-body">
+          <label class="sl">Budget <b id="m-bt">$50,000</b><input type="range" id="m-budget" min="20000" max="150000" step="5000" value="50000"></label>
+          <label class="sl">Range goal <b id="m-rt">250 mi</b><input type="range" id="m-range" min="150" max="450" step="10" value="250"></label>
+          <label class="sl">Performance <b id="m-pt">Some</b><input type="range" id="m-perf" min="1" max="5" step="1" value="2"></label>
+          <div class="segc" id="m-use" role="group" aria-label="Main use"><button type="button" data-u="commute" aria-pressed="true">Commute</button><button type="button" data-u="family" aria-pressed="false">Family</button><button type="button" data-u="adventure" aria-pressed="false">Adventure</button><button type="button" data-u="work" aria-pressed="false">Work</button></div>
+          <div class="segc" id="m-pri" role="group" aria-label="Priority"><button type="button" data-p="price" aria-pressed="true">Price</button><button type="button" data-p="range" aria-pressed="false">Range</button><button type="button" data-p="charge" aria-pressed="false">Fast charge</button><button type="button" data-p="space" aria-pressed="false">Space</button></div>
+          <ol class="rank" id="m-out"></ol>
+          <a class="tlink" id="m-full" href="quiz.html">See this result in full <span>&rarr;</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="marq-s" aria-hidden="true">
+    <div class="marq"><div class="mq"><span>Electric cars</span><i>●</i><span class="o">Solar panels</span><i>●</i><span>Home batteries</span><i>●</i><span class="o">Heat pumps</span><i>●</i><span>EV chargers</span><i>●</i><span class="o">Satellites</span><i>●</i><span>E-bikes</span><i>●</i><span class="o">Home tech</span><i>●</i></div><div class="mq"><span>Electric cars</span><i>●</i><span class="o">Solar panels</span><i>●</i><span>Home batteries</span><i>●</i><span class="o">Heat pumps</span><i>●</i><span>EV chargers</span><i>●</i><span class="o">Satellites</span><i>●</i><span>E-bikes</span><i>●</i><span class="o">Home tech</span><i>●</i></div></div>
+  </section>
+
+  <section class="s" id="categories">
+    <div class="wrap">
+      <p class="eyebrow">Databases</p>
+      <h2 class="big reveal">Pick a category.</h2>
+      <div class="catlist" id="slabs"></div>
+    </div>
+  </section>
+
+  <section class="s orbit grain spot" id="orbit">
+    <div class="wrap orbit-in">
+      <div>
+        <p class="eyebrow" style="color:#A9D4B8">Beyond the driveway</p>
+        <h2 class="big reveal"><span data-nsat>20</span> satellites watching the planet.</h2>
+        <p class="lede">Forests, oceans, ice, air and weather are measured from orbit. Some missions are ending, one was lost and new ones are on the way. That is the data behind every green choice.</p>
+        <div class="sat-stats" id="satstats"></div>
+        <a class="tlink light" href="explore.html#sat">Explore the satellite database <span>&rarr;</span></a>
+      </div>
+      <div class="orbit-art" data-p="0.04" aria-hidden="true">
+        <svg viewBox="0 0 600 600">
+          <defs><radialGradient id="earth" cx="38%" cy="34%" r="75%"><stop offset="0" stop-color="#9BD4AE"/><stop offset=".45" stop-color="#3E8E5E"/><stop offset="1" stop-color="#0F2E21"/></radialGradient><radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset=".7" stop-color="#A9D4B8" stop-opacity=".18"/><stop offset="1" stop-color="#A9D4B8" stop-opacity="0"/></radialGradient></defs>
+          <circle cx="300" cy="300" r="170" fill="url(#halo)"/>
+          <g fill="none" stroke="rgba(246,245,240,.22)" stroke-width="1"><circle cx="300" cy="300" r="120"/><circle cx="300" cy="300" r="185"/><circle cx="300" cy="300" r="255" stroke-dasharray="3 7"/></g>
+          <circle cx="300" cy="300" r="78" fill="url(#earth)"/>
+          <g class="o o1"><circle cx="300" cy="180" r="6" fill="#F6F5F0"/><path d="M300 180 L300 300" stroke="rgba(246,245,240,.18)"/></g>
+          <g class="o o2"><circle cx="300" cy="115" r="5" fill="#A9D4B8"/></g>
+          <g class="o o3"><circle cx="300" cy="45" r="7" fill="#F6F5F0"/><circle cx="300" cy="45" r="14" fill="none" stroke="rgba(246,245,240,.35)"/></g>
+          <g class="o o4"><circle cx="300" cy="180" r="4" fill="#A9D4B8"/></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="records">
+    <div class="wrap">
+      <p class="eyebrow">Records</p>
+      <h2 class="big reveal">Standouts from the data.</h2>
+      <div class="recs-grid" id="recs"></div>
+    </div>
+  </section>
+
+  <section class="s faq2" id="faq">
+    <div class="wrap faq-in2">
+      <div><p class="eyebrow">Questions</p><h2 class="big reveal">Good to know.</h2></div>
+      <div class="acc">
+        <details><summary>Where does the data come from?</summary><div><p>Manufacturer and agency pages and reputable guides. Rows marked “Checked Dec 2026” were re-verified; older 2024–25 rows may have changed.</p></div></details>
+        <details><summary>Are prices before incentives?</summary><div><p>Yes. Prices are list prices (MSRP) before tax credits, rebates and dealer changes. Blank cells mean a figure was not published.</p></div></details>
+        <details><summary>How does the match work?</summary><div><p>Hard limits for seats, budget and range come first. Each remaining car is scored on price, range, size, use, performance, charging speed, space and luxury, with weights shifted by your answers. You can change the weights live on the result page.</p></div></details>
+        <details><summary>Do the cars include hybrids?</summary><div><p>Yes. The car quiz asks which powertrain you are open to: fully electric, plug-in hybrid, regular hybrid or any of them. Hydrogen cars are still left out because the US has almost no fueling stations outside California.</p></div></details>
+        <details><summary>Is it free, and what happens to my answers?</summary><div><p>It is free with no accounts or ads. Your answers stay in your browser; the shareable result link carries them in the address, not on a server.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-big grain spot" id="cta">
+    <div class="wrap">
+      <h2 class="reveal">Find the green choice that fits your life.</h2>
+      <a class="btn cream lg" href="quiz.html">Find my match</a>
+    </div>
+  </section>
+
+  <div class="wrap"><p class="credits">Photos from Wikimedia Commons, each linked to its file page with author and license: <a href="https://commons.wikimedia.org/wiki/File:2022_Rivian_R1T_%28in_Glacier_White%29%2C_front_6.21.22.jpg" rel="noopener">2022 Rivian R1T (in Glacier White), front 6.21.22 by Kevauto</a>, <a href="https://commons.wikimedia.org/wiki/File:Solar_panel_roof_6th_St.jpg" rel="noopener">Solar panel roof 6th St by Downtowngal</a>, <a href="https://commons.wikimedia.org/wiki/File:Waermepumpe_Au%C3%9Feneinheit_mit_Elekroauto.jpg" rel="noopener">Waermepumpe Außeneinheit mit Elekroauto by Mueller felix</a>, <a href="https://commons.wikimedia.org/wiki/File:527_N_Gramercy_Solar_panels_on_roof.jpg" rel="noopener">527 N Gramercy Solar panels on roof by Downtowngal</a>, <a href="https://commons.wikimedia.org/wiki/File:Two_Tesla_power_wall_3_devices_installed_inside_in_a_residential_home.jpg" rel="noopener">Two Tesla power wall 3 devices installed inside in a residential home by Rsparks3</a>, <a href="https://commons.wikimedia.org/wiki/File:ChargePoint_Home_Charger.jpg" rel="noopener">ChargePoint Home Charger by Ken Fields</a>, <a href="https://commons.wikimedia.org/wiki/File:Electric_Wheels_in_Fort_Lauderdale%2C_Florida.jpg" rel="noopener">Electric Wheels in Fort Lauderdale, Florida by Austin Kirk</a>, <a href="https://commons.wikimedia.org/wiki/File:New_heat_pump_water_heater_that_works_much_like_a_window_air_conditioner.jpg" rel="noopener">New heat pump water heater that works much like a window air by U.S. Department of Energy</a>, <a href="https://commons.wikimedia.org/wiki/File:Starlink_in_front_of_the_Pleiades_%28noirlab2206c%29.jpg" rel="noopener">Starlink in front of the Pleiades (noirlab2206c) by T. Hansen/IAU OAE</a>, <a href="https://commons.wikimedia.org/wiki/File:Jackery_Explorer_300_Plus.jpg" rel="noopener">Jackery Explorer 300 Plus</a>, <a href="https://commons.wikimedia.org/wiki/File:2014_Zero_Motorcycles_Zero_S.JPG" rel="noopener">2014 Zero Motorcycles Zero S by CecilT77</a>, <a href="https://commons.wikimedia.org/wiki/File:2022-06-08_08_38_58_A_Greenworks_40V_21-Inch_Brushless_Self-Propelled_Mower_%286AH_Battery_and_Charger_Included%2C_M-210-SP%29_along_Aquetong_Lane_in_the_Mountainview_section_of_Ewing_Township%2C_Mercer_County%2C_New_Jersey.jpg" rel="noopener">2022-06-08 08 38 58 A Greenworks 40V 21-Inch Brushless Self-</a>.</p></div>
+  <footer class="foot3">
+    <div class="wrap foot3-in">
+      <div class="f-brand"><div class="fb"><img src="assets/gp-logo-green.svg" alt=""><b>GreenerPick</b></div><p>Every green technology, compared. Real prices, ranges and efficiencies in one place.</p></div>
+      <div><h4>Databases</h4><a href="explore.html#cars">Cars</a><a href="explore.html#solar">Solar panels</a><a href="explore.html#battery">Home batteries</a><a href="explore.html#heatpump">Heat pumps</a><a href="explore.html#sat">Satellites</a></div>
+      <div><h4>Tools</h4><a href="quiz.html">Find my match</a><a href="explore.html">Explore the data</a></div>
+      <div><h4>About</h4><a href="about.html">About GreenerPick</a><a href="contact.html">Contact</a></div>
+    </div>
+    <div class="wrap foot3-end"><small>&copy; 2026 GreenerPick. Prices are list prices before incentives; blank cells mean a figure was not published.</small></div>
+  </footer>
+  </main>
+
+  <script src="data/cars.js"></script>
+  <script src="data/green.js"></script>
+  <script src="js/cats.js"></script>
+  <script src="js/match.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/story.js"></script>
+  <script src="js/scenes.js"></script>
+</body>
+</html>
