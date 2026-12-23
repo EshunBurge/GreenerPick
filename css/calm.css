@@ -373,3 +373,5 @@ html{-webkit-text-size-adjust:100%}
  .ex-shell.wrap{width:min(1360px,84vw)}
 }
 @media(hover:none){.scene:hover img,.catlist a:hover .th{transform:none!important}}
+/* keep the headline clear of the video on short screens */
+@media (min-width: 761px) { .chapter h2, .chapter:first-child h2 { font-size: clamp(2.6rem, min(7.4vw, 12.5vh), 9rem); } }
